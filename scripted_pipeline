@@ -1,0 +1,29 @@
+node {
+    try {
+
+        stage('Checkout') {
+            checkout scm
+        }
+
+        stage('Build') {
+            echo 'Building the project...'
+            sh 'mvn clean package'
+        }
+
+        stage('Test') {
+            echo 'Running tests...'
+            sh 'mvn test'
+        }
+
+        if (env.BRANCH_NAME == 'main') {
+            stage('Deploy') {
+                echo 'Deploying application...'
+                sh './deploy.sh'
+            }
+        }
+
+    } catch (Exception e) {
+        echo "Pipeline failed: ${e.getMessage()}"
+        currentBuild.result = 'FAILURE'
+    }
+}
