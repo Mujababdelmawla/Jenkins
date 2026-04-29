@@ -1,0 +1,18 @@
+pipeline {
+    agent { label 'personal-node' } // Run on agent
+
+    stages {
+        stage('Deploy') {
+            steps {
+                echo "Deploying application from Downstream Job..."
+                sleep 3 // Simulate deployment
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "Downstream job finished!"
+        }
+    }
+}

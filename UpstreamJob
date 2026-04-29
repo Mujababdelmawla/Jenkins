@@ -1,0 +1,48 @@
+pipeline {
+    agent { label 'personal-node' }
+
+    stages {
+        stage('Build') {
+            steps {
+                echo "Building the upstream job..."
+                sleep 3
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo "Running tests for upstream job..."
+                sleep 2
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Triggering Downstream Job..."
+            build job: 'DownstreamJob'
+        }
+    }
+}
+
+
+
+
+
+
+How to Use
+1. Create two Jenkins Pipeline Jobs:
+
+o "UpstreamJob" → Copy and paste the Upstream Job script.
+o "DownstreamJob" → Copy and paste the Downstream Job script.
+2. Run "UpstreamJob" → It will automatically trigger "DownstreamJob".
+3. Check the console output → You will see the Upstream Job triggering the
+Downstream Job.
+
+Summary
+• The Upstream Job builds and runs tests.
+
+• It triggers the Downstream Job upon success.
+
+The Downstream Job deploys the application.
+
